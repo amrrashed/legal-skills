@@ -1,0 +1,17 @@
+﻿# Local/personal case data - never publish
+**/data/
+**/*.jsonl
+**/*.csv
+**/local_*
+**/private_*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+__pycache__/
+*.pyc
+
+# Office temp
+~$*

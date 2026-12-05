@@ -1,0 +1,4 @@
+interface:
+  display_name: "Saudi Administrative Judgments"
+  short_description: "OCR and analyze Arabic Saudi administrative judgments"
+  default_prompt: "Analyze the supplied Saudi administrative judgments with exact citations and OCR confidence flags."
