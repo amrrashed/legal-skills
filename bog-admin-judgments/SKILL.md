@@ -40,7 +40,7 @@ This skill is a research/drafting aid, not legal advice and not a substitute for
 ### Local workspace sources
 - Extracted judgments: `E:\اوراق خاصة والسيرة الذاتية\اوراق المحامي والقضية\اوراق المحامي والقضية\كل الأحكام\`
 - Local PDF scan report: `E:\اوراق خاصة والسيرة الذاتية\اوراق المحامي والقضية\اوراق المحامي والقضية\تقرير_فحص_PDF_للاحكام.md`
-- PDF scan CSV: `C:\Users\amr_r\AppData\Local\Temp\opencode\pdf_judgment_scan.csv`
+- PDF scan CSV: `<local-temp>/pdf_judgment_scan.csv`
 
 ### Other official/reliable sources to search (when relevant)
 - **BoG judicial blogs / specialized collections**: https://www.bog.gov.sa/knowledge-center/JudicialBlogs/Pages/default.aspx (includes principles, precedents, specialized collections such as IP judgments; use browser for dynamic SharePoint pages).
@@ -58,7 +58,7 @@ This skill is a research/drafting aid, not legal advice and not a substitute for
 ### 1) Build/refresh precedent index
 Run the indexer script to extract searchable text/metadata from local judgment PDFs and the BoG precedents PDF:
 ```powershell
-python C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\scripts\build_bog_index.py
+python scripts/build_bog_index.py
 ```
 Outputs:
 - `data/bog_precedents_index.jsonl` - one record per judgment/source chunk
@@ -69,13 +69,13 @@ Outputs:
 For scanned judgments or PDFs with garbled Arabic extraction (e.g., BoG precedents PDF), use OCR:
 ```powershell
 # Tesseract OCR (fast, local, ara+eng)
-python C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\scripts\ocr_pdf.py "path\to\file.pdf" --out "C:\Users\amr_r\AppData\Local\Temp\opencode\ocr_out" --engine tesseract --lang ara+eng --dpi 200
+python scripts/ocr_pdf.py "path\to\file.pdf" --out "<local-temp>/ocr_out" --engine tesseract --lang ara+eng --dpi 200
 
 # Qwen2-VL local vision model (better for handwriting/complex layout; requires LM Studio running)
-python C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\scripts\ocr_pdf.py "path\to\file.pdf" --out "..." --engine qwen_vl --qwen-model lmstudio/qwen2-vl-2b-instruct --max-pages 10
+python scripts/ocr_pdf.py "path\to\file.pdf" --out "..." --engine qwen_vl --qwen-model lmstudio/qwen2-vl-2b-instruct --max-pages 10
 
 # Auto: try Tesseract, fall back to Qwen-VL on weak pages
-python C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\scripts\ocr_pdf.py "path\to\file.pdf" --out "..." --engine auto
+python scripts/ocr_pdf.py "path\to\file.pdf" --out "..." --engine auto
 ```
 Notes:
 - Tesseract: `C:\Program Files\Tesseract-OCR\tesseract.exe`, tessdata with `ara.traineddata+eng.traineddata`.
@@ -87,7 +87,7 @@ Notes:
 
 ### 2) Search precedents for a case issue
 ```powershell
-python C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\scripts\search_bog_index.py --query "بدل نقل مكافأة نهاية خدمة إنهاء العقد" --top 15
+python scripts/search_bog_index.py --query "بدل نقل مكافأة نهاية خدمة إنهاء العقد" --top 15
 ```
 Use Arabic legal terms from the case: إنهاء عقد، بدل سكن، بدل نقل، علاوة سنوية، تذاكر سفر، إجازات، ساعات إضافية، تأخير صرف مستحقات، قرار سلبي، بلاغ تغيب، عقد متجدد، المادة 74/75/77، لائحة توظيف غير السعوديين.
 

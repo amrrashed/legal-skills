@@ -43,7 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--query', required=True)
     ap.add_argument('--top', type=int, default=15)
-    ap.add_argument('--index', default=r'C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\data\bog_precedents_index.jsonl')
+    ap.add_argument('--index', default=str(Path(__file__).resolve().parents[1] / 'data' / 'bog_precedents_index.jsonl'))
     args = ap.parse_args()
     p = Path(args.index)
     if not p.exists():

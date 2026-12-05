@@ -1,5 +1,6 @@
 ﻿import argparse, csv, json, re, sys
 from pathlib import Path
+import os
 from datetime import datetime
 
 def read_pdf_text(path: Path, max_pages=None):
@@ -77,7 +78,7 @@ def main():
         pass
     ap = argparse.ArgumentParser()
     ap.add_argument('--workspace', default=r'E:\اوراق خاصة والسيرة الذاتية\اوراق المحامي والقضية\اوراق المحامي والقضية')
-    ap.add_argument('--outdir', default=r'C:\Users\amr_r\.config\opencode\skills\bog-admin-judgments\data')
+    ap.add_argument('--outdir', default=str(Path(__file__).resolve().parents[1] / 'data'))
     ap.add_argument('--max-pages', type=int, default=0)
     args = ap.parse_args()
     ws = Path(args.workspace)
@@ -90,7 +91,7 @@ def main():
         for p in k.rglob('*.pdf'):
             sources.append(('local_judgment', p))
     # BoG precedents PDF
-    bog_pdf = Path(r'C:\Users\amr_r\AppData\Local\Temp\opencode\bog_sawabiq_full.pdf')
+    bog_pdf = Path(os.environ.get('BOG_SAWABIQ_PDF', str(Path.home() / 'bog_sawabiq_full.pdf')))
     if bog_pdf.exists():
         sources.append(('bog_precedents_pdf', bog_pdf))
     # also user-supplied collection if present

@@ -40,7 +40,7 @@ def downscale_for_vl(img_path, max_dim=900):
 
 def ocr_with_qwen_vl(img_path, model='lmstudio/qwen2-vl-2b-instruct', endpoint='http://127.0.0.1:1234/v1/chat/completions'):
     # use existing vision_check.py
-    vc = Path(r'C:\Users\amr_r\.config\opencode\skills\academic-pdf-intelligence\scripts\vision_check.py')
+    vc = Path(os.environ.get('VISION_CHECK_PY', str(Path(__file__).resolve().parents[3] / 'academic-pdf-intelligence' / 'scripts' / 'vision_check.py')))
     if not vc.exists():
         return {'status':'FAIL','error':'vision_check.py not found'}
     use_img, tmp = downscale_for_vl(Path(img_path))

@@ -152,4 +152,4 @@ description: مرجع عملي لاختيار اللائحة الصحيحة وا
 - `saudi-university-financial-claims` — تطبيق المواد على البنود المالية.
 - `saudi-admin-case-procedure` — مواد نظام ديوان المظالم والمرافعات.
 - `saudi-university-admin-precedents` — كيف فسّرت المحاكم المواد.
-- ملفات الأحكام المستخرجة: `C:\Users\amr_r\AppData\Local\Temp\opencode\legal_extract\norm\` (للمراجعة، لا للاستشهاد المباشر دون تحقق).
+- ملخص نصوص مستخرجة محلياً: <local-extract>/legal_extract/norm/ (للبحث فقط؛ لا يُستشهد به بدل النص الرسمي؛ لا يُرفع).

@@ -19,7 +19,7 @@
 - BoG full precedents PDF (1402-1436H, 368p): `data/bog_sawabiq_1402-1436.pdf`
 - Local extracted judgments: `E:\اوراق خاصة والسيرة الذاتية\اوراق المحامي والقضية\اوراق المحامي والقضية\كل الأحكام\`
 - Local PDF scan report: `E:\اوراق خاصة والسيرة الذاتية\اوراق المحامي والقضية\اوراق المحامي والقضية\تقرير_فحص_PDF_للاحكام.md`
-- Scan CSV: `C:\Users\amr_r\AppData\Local\Temp\opencode\pdf_judgment_scan.csv`
+- Scan CSV: `<local-temp>/pdf_judgment_scan.csv`
 
 ## OCR / extraction tooling
 - `scripts/ocr_pdf.py` - renders PDF pages and runs OCR (Tesseract `ara+eng` default; optional Qwen2-VL via local LM Studio endpoint using `academic-pdf-intelligence/scripts/vision_check.py`).
